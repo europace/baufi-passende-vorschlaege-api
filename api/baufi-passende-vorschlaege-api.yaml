@@ -1,7 +1,7 @@
 openapi: 3.0.3
 info:
   description: 'As consumer, I want to determine appropriate financing proposals based on my situation and preferences. Analyze my needs and compare and find the best offers which fits my needs.'
-  version: 1.0.103
+  version: 1.0.104
   title: Vorschlaege API
   contact:
     name: Europace AG
@@ -968,6 +968,12 @@ components:
           type: number
           format: double
           description: 'Not available for VariablesDarlehen'
+        effektivZinsRelevanteKosten:
+          $ref: '#/components/schemas/EffektivZinsRelevanteKosten'
+        summeZinszahlungenZumZinsbindungsEnde:
+          type: number
+          description: 'Total interest payments until the end of the fixed-rate period in euros'
+          example: 31941.66
         schlussrate:
           type: number
           format: double
@@ -1001,6 +1007,13 @@ components:
           FORWARDDARLEHEN: '#/components/schemas/Forwarddarlehen'
           VARIABLESDARLEHEN: '#/components/schemas/Variablesdarlehen'
           KFW_DARLEHEN: '#/components/schemas/KfwDarlehen'
+    EffektivZinsRelevanteKosten:
+      type: object
+      properties:
+        grundbuchKosten:
+          type: number
+          description: 'Land registry costs included in the effective interest rate in euros'
+          example: 170.69
     Annuitaetendarlehen:
       type: object
       allOf:
