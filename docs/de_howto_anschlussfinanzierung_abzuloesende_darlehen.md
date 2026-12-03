@@ -40,7 +40,7 @@ Bei einer Anschlussfinanzierung wird im Knoten `kundenangaben.finanzierungsbedar
 - `darlehensliste[].wirdAbgeloest`: Für mindestens ein Darlehen `true` setzen. Nur diese Darlehen bestimmen den Ablösebetrag der Anschlussfinanzierung.
 - `darlehensliste[].restschuld.zumAbloeseTermin`: Restschuld des abzulösenden Darlehens zum Ablösetermin in Euro. Der Wert muss größer als `0` sein.
 - `darlehensliste[].zinsbindungBis`: Datum des Zinsbindungsendes. Dieses Datum ist der relevante Umschuldungs- bzw. Ablösetermin.
-- `darlehensliste[].laufzeitende`: Kalkuliertes Ende der ursprünglichen Gesamtlaufzeit. Das Feld wird für regulatorische Vorgaben der Produktanbieter benötigt.
+- `darlehensliste[].laufzeitende`: Kalkuliertes Ende der ursprünglichen Gesamtlaufzeit. Das Feld wird nur bei Prolongation für regulatorische Vorgaben der Produktanbieter benötigt.
 
 ## Weitere Darlehensfelder
 
@@ -53,4 +53,4 @@ Bei einer Anschlussfinanzierung wird im Knoten `kundenangaben.finanzierungsbedar
 
 ## Mehrere Bestandsdarlehen
 
-Es können mehrere Darlehen in `darlehensliste` übertragen werden. Darlehen mit `wirdAbgeloest: true` fließen in die Anschlussfinanzierung ein. Darlehen mit `wirdAbgeloest: false` bleiben bestehen und werden nicht in den Ablösebetrag eingerechnet.
+Es können mehrere Darlehen in `darlehensliste` übertragen werden. Darlehen mit `wirdAbgeloest: true` fließen in die Anschlussfinanzierung ein. Darlehen mit `wirdAbgeloest: false` bleiben bestehen und werden nicht in den Ablösebetrag eingerechnet. Sonderzahlungen zu Zinsbindungsende in 'sonderzahlungZumZinsbindungsEnde' werden auf die abzulösenden Darlehen nacheinander vom kleinsten zum größten Darlehen verteilt.
